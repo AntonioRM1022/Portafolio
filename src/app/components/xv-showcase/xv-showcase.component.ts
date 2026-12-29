@@ -156,6 +156,14 @@ export class XvShowcaseComponent implements OnInit {
       if (!html.includes('<base ')) {
         html = html.replace('<head>', '<head><base href="/demos/xv/">');
       }
+      const customScrollbarCss = `<style>
+        html { scrollbar-width: thin; scrollbar-color: rgba(161, 119, 180, 0.5) transparent; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(161, 119, 180, 0.45); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(161, 119, 180, 0.8); }
+      </style>`;
+      html = html.replace('</head>', `${customScrollbarCss}</head>`);
       const trusted = this.sanitizer.bypassSecurityTrustHtml(html);
       this.htmlCache.set(id, trusted);
       if (this.selectedId === id) {
