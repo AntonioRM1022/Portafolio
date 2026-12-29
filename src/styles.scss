@@ -148,16 +148,14 @@ strong {
 
 app-home {
   display: block;
-  animation: homeFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: homeFadeIn 0.35s ease both;
 }
 
 @keyframes homeFadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
