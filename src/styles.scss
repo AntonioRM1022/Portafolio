@@ -1,34 +1,43 @@
 :root {
-  /* Fondos Light Mode (Blanco puro y Gris Perla / Humo) */
+  /* Paleta inspirada en Dhaneshwar-Portfolio: Lilac, Blanco Puro y Carbón Oscuro */
   --bg-pure: #FFFFFF;
-  --bg-pearl: #F6F8FA;
-  --bg-sand-tint: #F7F5F0;
+  --bg-lilac: #F9F0FE;
+  --bg-lilac-soft: #FAF5FD;
+  --bg-pearl: #F8F9FA;
+  --bg-dark: #1E1E1E;
+  --bg-dark-card: #262626;
 
-  /* Texto Principal y Secundario (Azul Marino Muy Oscuro y Carbón) */
-  --text-primary: #111827;     /* Gris carbón / marino profundo */
-  --text-heading: #0F172A;     /* Azul marino corporativo oscuro */
-  --text-secondary: #475569;   /* Pizarra medio para lectura fluida */
-  --text-muted: #64748B;       /* Pizarra suave para etiquetas */
+  /* Texto */
+  --text-primary: #232323;
+  --text-heading: #1F1F1F;
+  --text-secondary: #6B6B6B;
+  --text-muted: #787878;
+  --text-on-dark: #F5F5F5;
+  --text-on-dark-muted: #A3A3A3;
 
-  /* Acentos Corporativos (Azul Acero, Pizarra y Arena) */
-  --accent-steel: #234E70;     /* Azul acero principal */
-  --accent-steel-hover: #1A3B56;
-  --accent-slate: #334155;     /* Pizarra corporativo */
-  --accent-sand: #D4C5B1;      /* Tono arena cálido para detalles y bordes sutiles */
-  --accent-sand-light: #F3EFEA;
+  /* Acentos (Lavanda / Púrpura suave + Salvia para CTA de nav) */
+  --accent-purple: #A177B4;
+  --accent-purple-hover: #8E62A3;
+  --accent-purple-soft: rgba(161, 119, 180, 0.16);
+  --accent-purple-tint: #F3EBF7;
+  --accent-sage: #9DC1A6;
+  --accent-sage-hover: #88B092;
+  --accent-gold: #FFD400;
 
-  /* Bordes y Sombras Sutiles */
-  --border-subtle: #E2E8F0;
-  --border-card: #EAECEF;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px -4px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
-  --shadow-lg: 0 20px 40px -8px rgba(15, 23, 42, 0.08);
+  /* Bordes y Sombras */
+  --border-subtle: #EAEAEA;
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --shadow-nav: 0 10px 30px rgba(35, 35, 35, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 4px 14px rgba(35, 35, 35, 0.05);
+  --shadow-md: 0 16px 40px -8px rgba(35, 35, 35, 0.1);
+  --shadow-laptop: 0 25px 60px -15px rgba(35, 35, 35, 0.22);
 
-  /* radios y transiciones */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --transition-base: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Radios y Transiciones */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --transition-base: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after {
@@ -39,7 +48,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text-primary);
   background-color: var(--bg-pure);
   -webkit-font-smoothing: antialiased;
@@ -50,12 +59,13 @@ body {
   background-color: var(--bg-pure);
   color: var(--text-primary);
   overflow-x: hidden;
+  font-weight: 500;
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Raleway', 'Plus Jakarta Sans', sans-serif;
   color: var(--text-heading);
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.02em;
 }
 
@@ -64,65 +74,74 @@ a {
   color: inherit;
 }
 
+strong {
+  font-weight: 600;
+  color: var(--accent-purple);
+}
+
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-/* Botones Globales B2B */
+/* Botones Pill Globales */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  font-size: 0.95rem;
-  padding: 0.85rem 1.6rem;
-  border-radius: var(--radius-sm);
+  gap: 0.5rem;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.72rem 1.5rem;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: all var(--transition-base);
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   white-space: nowrap;
 
   &--primary {
-    background-color: var(--accent-steel);
+    background-color: var(--accent-purple);
     color: #FFFFFF;
-    box-shadow: 0 2px 6px rgba(35, 78, 112, 0.18);
+    box-shadow: 0 6px 18px rgba(161, 119, 180, 0.28);
 
     &:hover {
-      background-color: var(--accent-steel-hover);
+      background-color: var(--accent-purple-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(161, 119, 180, 0.36);
+    }
+  }
+
+  &--sage {
+    background-color: var(--accent-sage);
+    color: #1F1F1F;
+
+    &:hover {
+      background-color: var(--accent-sage-hover);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(35, 78, 112, 0.24);
     }
   }
 
   &--outline {
     background-color: transparent;
-    color: var(--accent-slate);
+    color: var(--text-primary);
     border-color: var(--border-subtle);
 
     &:hover {
-      border-color: var(--accent-steel);
-      color: var(--accent-steel);
-      background-color: rgba(35, 78, 112, 0.03);
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+      background-color: var(--accent-purple-tint);
     }
   }
 }
 
-.section-tag {
+.section-eyebrow {
   display: inline-block;
-  font-size: 0.78rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-steel);
-  background-color: var(--accent-sand-light);
-  border: 1px solid var(--accent-sand);
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  margin-bottom: 1rem;
+  color: var(--accent-purple);
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.01em;
 }
-

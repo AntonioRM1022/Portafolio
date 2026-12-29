@@ -1,0 +1,68 @@
+<section class="intro-section">
+  <!-- Quote + Dual-Row Marquee -->
+  <p class="intro-quote">“Cada día construyendo soluciones de impacto.”</p>
+
+  <div class="marquee-wrapper" aria-hidden="true">
+    <div class="marquee-row marquee-row--left">
+      <div class="marquee-track">
+        @for (tech of marqueeRow1; track $index) {
+          <span class="marquee-item">{{ tech }}</span>
+          <span class="marquee-dash"></span>
+        }
+        @for (tech of marqueeRow1; track $index + '_dup') {
+          <span class="marquee-item">{{ tech }}</span>
+          <span class="marquee-dash"></span>
+        }
+      </div>
+    </div>
+
+    <div class="marquee-row marquee-row--right">
+      <div class="marquee-track">
+        @for (tech of marqueeRow2; track $index) {
+          <span class="marquee-item">{{ tech }}</span>
+          <span class="marquee-dash"></span>
+        }
+        @for (tech of marqueeRow2; track $index + '_dup') {
+          <span class="marquee-item">{{ tech }}</span>
+          <span class="marquee-dash"></span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Sobre Mí -->
+  <div id="sobre-mi" class="container about-grid">
+    <div class="about-photo-col">
+      <div class="about-photo-frame">
+        <img
+          [src]="profileImage"
+          alt="Antonio Rayas"
+          class="about-photo"
+          (error)="onImageError($event)">
+      </div>
+    </div>
+
+    <div class="about-text-col">
+      <span class="section-eyebrow">Sobre Mí</span>
+      <h2 class="about-title">Antonio Rayas</h2>
+
+      <p class="about-paragraph">
+        ¡Hola! Soy <strong>Antonio Rayas</strong>, consultor y desarrollador Full-Stack especializado en transformar retos operativos y comerciales en <strong>software a la medida</strong>, automatizaciones inteligentes y plataformas escalables para empresas.
+      </p>
+
+      <p class="about-paragraph">
+        Diseño sistemas con arquitectura clara, lógica sólida y enfoque directo en el <strong>retorno de inversión (ROI)</strong>: desde motores de cobranza y logística geoespacial hasta aplicaciones móviles con inteligencia artificial y flujos desatendidos en la nube.
+      </p>
+
+      <p class="about-paragraph">
+        Me apasiona explorar nuevas tecnologías, optimizar procesos manuales y acompañar a directores y fundadores desde el diagnóstico funcional hasta el despliegue productivo.
+      </p>
+
+      <div class="about-highlights">
+        <div class="highlight-pill">Arquitectura &amp; IA</div>
+        <div class="highlight-pill">ROI Operativo</div>
+        <div class="highlight-pill">Entrega Integral</div>
+      </div>
+    </div>
+  </div>
+</section>

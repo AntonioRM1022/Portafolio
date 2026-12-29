@@ -1,37 +1,34 @@
 <section id="metodologia" class="methodology">
   <div class="container">
     <div class="methodology__header">
-      <span class="section-tag">Cómo Trabajamos</span>
-      <h2 class="methodology__title">Metodología de Consultoría y Ejecución</h2>
+      <span class="section-eyebrow">Cómo Trabajamos</span>
+      <h2 class="methodology__title">
+        <span aria-hidden="true">⏳</span> La Metodología es la Clave
+      </h2>
       <p class="methodology__lead">
         Un proceso estructurado y transparente diseñado para directores de operaciones, fundadores y líderes de área que buscan certidumbre técnica y resultados de negocio.
       </p>
     </div>
 
-    <div class="methodology__grid">
+    <div class="methodology__timeline">
       @for (step of steps; track step.stepNumber) {
-        <article class="method-card">
-          <div class="method-card__top">
-            <span class="method-card__number">{{ step.stepNumber }}</span>
-            <span class="method-card__subtitle">{{ step.subtitle }}</span>
-          </div>
+        <article class="exp-block">
+          <span class="exp-block__number">Paso {{ step.stepNumber }} — {{ step.subtitle }}</span>
+          <h3 class="exp-block__title">{{ step.title }}</h3>
+          <p class="exp-block__desc">{{ step.description }}</p>
 
-          <h3 class="method-card__title">{{ step.title }}</h3>
-          <p class="method-card__description">{{ step.description }}</p>
-
-          <ul class="method-card__list">
+          <div class="exp-block__deliverables">
             @for (item of step.deliverables; track item) {
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span class="deliverable-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
                 <span>{{ item }}</span>
-              </li>
+              </span>
             }
-          </ul>
+          </div>
         </article>
       }
     </div>
   </div>
 </section>
-

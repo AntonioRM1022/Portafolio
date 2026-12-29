@@ -1,58 +1,66 @@
-<section id="soluciones" class="solutions">
+<section id="soluciones" class="projects-dark">
   <div class="container">
-    <div class="solutions__top-bar">
-      <div class="solutions__header">
-        <span class="section-tag">Soluciones en Producción</span>
-        <h2 class="solutions__title">Sistemas Diseñados para Resolver Retos de Negocio</h2>
-        <p class="solutions__lead">
-          Casos reales donde combinamos ingeniería de software, inteligencia artificial y automatización para transformar operaciones empresariales.
-        </p>
-      </div>
-
-      <div class="solutions__view-all-cta">
-        <button type="button" class="btn btn--outline solutions__open-modal-btn" (click)="openModal()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7"></rect>
-            <rect x="14" y="3" width="7" height="7"></rect>
-            <rect x="14" y="14" width="7" height="7"></rect>
-            <rect x="3" y="14" width="7" height="7"></rect>
-          </svg>
-          <span>Ver catálogo completo ({{ allProjects.length }} proyectos)</span>
-        </button>
-      </div>
+    <div class="projects-dark__header">
+      <span class="projects-dark__eyebrow">Portafolio Técnico</span>
+      <h2 class="projects-dark__title">Proyectos &amp; Soluciones Reales</h2>
+      <p class="projects-dark__lead">
+        Sistemas productivos desarrollados para automatizar operaciones, optimizar logística y escalar negocios B2B.
+      </p>
     </div>
 
-    <!-- Grid de Proyectos Destacados (Frente Equilibrado) -->
-    <div class="solutions__grid">
-      @for (project of featuredProjects; track project.id) {
-        <article class="project-card">
-          <!-- Encabezado con Categoría y KPI -->
-          <div class="project-card__top">
-            <span class="project-card__category">{{ project.category }}</span>
-            <span class="project-card__kpi">{{ project.kpiHighlight }}</span>
-          </div>
-
-          <!-- Cuerpo de la Tarjeta con altura y alineación uniforme -->
-          <div class="project-card__body">
-            <div class="project-card__info">
-              <h3 class="project-card__title">{{ project.title }}</h3>
-              <p class="project-card__problem">{{ project.businessProblem }}</p>
+    <div class="projects-showcase">
+      @for (project of featuredProjects; track project.id; let i = $index) {
+        <article class="dark-project-card">
+          <!-- Preview visual estilo app showcase -->
+          <div class="dark-project-card__preview" [attr.data-variant]="i % 3">
+            <div class="preview-window-bar">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+              <span class="preview-category">{{ project.solutionType }}</span>
             </div>
 
-            <!-- Zona Inferior Fijada al fondo: Badges y Botón -->
-            <div class="project-card__bottom">
-              <div class="project-card__badges" aria-label="Tecnologías utilizadas">
-                @for (tech of project.technologies; track tech) {
-                  <span class="tech-badge">{{ tech }}</span>
-                }
-              </div>
+            <div class="preview-body">
+              <span class="preview-kpi">{{ project.kpiHighlight }}</span>
+              <p class="preview-problem">{{ project.businessProblem }}</p>
+            </div>
+          </div>
 
-              <div class="project-card__actions">
-                <a href="#contacto" class="btn btn--primary project-card__btn">
-                  <span>Solicitar demo</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
+          <!-- Meta inferior estilo Dhaneshwar-Portfolio -->
+          <div class="dark-project-card__meta">
+            <div class="dark-project-card__info">
+              <h3 class="dark-project-card__title">{{ project.title }}</h3>
+              <p class="dark-project-card__stack">{{ project.technologies.join(' | ') }}</p>
+            </div>
+
+            <div class="dark-project-card__bottom">
+              <span class="dark-project-card__bullet">
+                • {{ project.category }}
+              </span>
+
+              <div class="dark-project-card__actions">
+                @if (project.codeUrl) {
+                  <a
+                    [href]="project.codeUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="icon-pill"
+                    aria-label="Ver código en GitHub"
+                    title="Ver código en GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                  </a>
+                }
+                <a
+                  [href]="project.demoUrl"
+                  class="icon-pill"
+                  aria-label="Solicitar demostración"
+                  title="Solicitar demostración">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
                   </svg>
                 </a>
               </div>
@@ -61,118 +69,102 @@
         </article>
       }
     </div>
+
+    <div class="projects-dark__footer">
+      <button type="button" class="btn btn--primary projects-catalog-btn" (click)="openModal()">
+        <span>Explorar todos los proyectos ({{ allProjects.length }})</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
   </div>
 </section>
 
-<!-- MODAL CORPORATIVO CON FILTRO DROPDOWN ELEGANTE -->
+<!-- MODAL DE CATÁLOGO COMPLETO -->
 @if (isModalOpen) {
-  <div class="modal-backdrop" (click)="closeModal()" aria-hidden="true"></div>
+  <div class="catalog-backdrop" (click)="closeModal()" aria-hidden="true"></div>
 
-  <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-header">
-      <div class="modal-header__info">
-        <span class="section-tag">Repositorio de Soluciones</span>
-        <h3 id="modal-title" class="modal-header__title">Catálogo Completo de Proyectos &amp; Sistemas</h3>
-        <p class="modal-header__desc">
-          Explora todas las aplicaciones, APIs, microservicios y automatizaciones construidas para resolver retos técnicos y de negocio.
-        </p>
+  <div class="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="catalog-title">
+    <div class="catalog-modal__header">
+      <div>
+        <span class="section-eyebrow">Catálogo Completo</span>
+        <h3 id="catalog-title" class="catalog-modal__title">Todas las Soluciones ({{ filteredProjects.length }})</h3>
       </div>
 
-      <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Cerrar ventana">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="catalog-modal__close" (click)="closeModal()" aria-label="Cerrar catálogo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
     </div>
 
-    <!-- Barra de Filtros Desplegables (Dropdowns Limpios) -->
-    <div class="modal-filter-bar">
+    <div class="catalog-modal__filters">
       <div class="filter-group">
-        <label for="filter-type" class="filter-label">Tipo de Solución:</label>
-        <div class="select-wrapper">
-          <select id="filter-type" class="filter-select" [value]="selectedSolutionType" (change)="onTypeChange($event)">
-            @for (type of solutionTypes; track type) {
-              <option [value]="type">{{ type }}</option>
-            }
-          </select>
-          <span class="select-arrow">▼</span>
-        </div>
+        <label for="filter-type">Tipo de solución</label>
+        <select id="filter-type" [value]="selectedSolutionType" (change)="onTypeChange($event)">
+          @for (type of solutionTypes; track type) {
+            <option [value]="type">{{ type }}</option>
+          }
+        </select>
       </div>
 
       <div class="filter-group">
-        <label for="filter-complexity" class="filter-label">Complejidad Técnica:</label>
-        <div class="select-wrapper">
-          <select id="filter-complexity" class="filter-select" [value]="selectedComplexity" (change)="onComplexityChange($event)">
-            @for (c of complexities; track c) {
-              <option [value]="c">{{ c }}</option>
-            }
-          </select>
-          <span class="select-arrow">▼</span>
-        </div>
+        <label for="filter-complexity">Complejidad</label>
+        <select id="filter-complexity" [value]="selectedComplexity" (change)="onComplexityChange($event)">
+          @for (comp of complexities; track comp) {
+            <option [value]="comp">{{ comp }}</option>
+          }
+        </select>
       </div>
 
-      <div class="filter-summary">
-        <span class="results-count">{{ filteredProjects.length }} proyectos encontrados</span>
-        @if (selectedSolutionType !== 'Todas' || selectedComplexity !== 'Todas') {
-          <button type="button" class="reset-filter-btn" (click)="resetFilters()">
-            Limpiar filtros
-          </button>
-        }
-      </div>
+      @if (selectedSolutionType !== 'Todas' || selectedComplexity !== 'Todas') {
+        <button type="button" class="btn btn--outline filter-reset" (click)="resetFilters()">
+          Limpiar filtros
+        </button>
+      }
     </div>
 
-    <!-- Listado en Grid de Todos los Proyectos dentro del Modal -->
-    <div class="modal-body">
-      @if (filteredProjects.length === 0) {
-        <div class="empty-state">
-          <p>No se encontraron proyectos con los filtros seleccionados.</p>
-          <button type="button" class="btn btn--outline" (click)="resetFilters()">Restablecer filtros</button>
-        </div>
-      } @else {
-        <div class="modal-grid">
-          @for (item of filteredProjects; track item.id) {
-            <article class="modal-card">
-              <div class="modal-card__header">
-                <span class="modal-card__category">{{ item.solutionType }}</span>
-                <span class="modal-card__complexity">{{ item.complexity }}</span>
-              </div>
+    <div class="catalog-modal__grid">
+      @for (project of filteredProjects; track project.id) {
+        <article class="catalog-item">
+          <div class="catalog-item__top">
+            <span class="catalog-item__badge">{{ project.solutionType }}</span>
+            <span class="catalog-item__complexity">{{ project.complexity }}</span>
+          </div>
 
-              <h4 class="modal-card__title">{{ item.title }}</h4>
-              <p class="modal-card__problem">{{ item.businessProblem }}</p>
+          <h4 class="catalog-item__title">{{ project.title }}</h4>
+          <p class="catalog-item__desc">{{ project.businessProblem }}</p>
 
-              <div class="modal-card__badges">
-                @for (tech of item.technologies; track tech) {
-                  <span class="tech-badge">{{ tech }}</span>
-                }
-              </div>
+          <div class="catalog-item__kpi">
+            <strong>Impacto:</strong> {{ project.kpiHighlight }}
+          </div>
 
-              <div class="modal-card__actions" [class.modal-card__actions--single]="item.isPrivateRepo">
-                @if (item.codeUrl && !item.isPrivateRepo) {
-                  <a [href]="item.codeUrl" target="_blank" rel="noopener noreferrer" class="btn btn--outline modal-card__btn">
-                    <span>Ver Código en GitHub</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                  </a>
-                } @else if (item.isPrivateRepo) {
-                  <span class="confidential-pill">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                    <span>Código Privado Enterprise</span>
-                  </span>
-                }
+          <div class="catalog-item__techs">
+            @for (tech of project.technologies; track tech) {
+              <span class="tech-tag">{{ tech }}</span>
+            }
+          </div>
 
-                <a href="#contacto" (click)="closeModal()" class="btn btn--primary modal-card__btn">
-                  <span>Cotizar similar</span>
-                </a>
-              </div>
-            </article>
-          }
+          <div class="catalog-item__actions">
+            <a href="#contacto" (click)="closeModal()" class="btn btn--primary btn-sm">
+              Solicitar información
+            </a>
+            @if (project.codeUrl) {
+              <a [href]="project.codeUrl" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn-sm">
+                GitHub
+              </a>
+            } @else if (project.isPrivateRepo) {
+              <span class="private-badge">Repositorio Privado B2B</span>
+            }
+          </div>
+        </article>
+      } @empty {
+        <div class="catalog-empty">
+          <p>No hay proyectos que coincidan con los filtros seleccionados.</p>
+          <button type="button" class="btn btn--outline" (click)="resetFilters()">Ver todos</button>
         </div>
       }
     </div>

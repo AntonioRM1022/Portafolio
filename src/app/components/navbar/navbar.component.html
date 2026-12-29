@@ -1,34 +1,106 @@
-<header class="navbar">
-  <div class="container navbar__inner">
-    <a href="#" class="navbar__brand">
-      <span class="navbar__role">Consultoría de Software Empresarial</span>
-    </a>
+<header class="top-nav-sec" [class.fixed-nav]="isScrolled">
+  <div class="top-nav-wrapper" [class.clicked]="isExpanded">
+    <div class="top-nav">
+      <!-- Botón circular flotante al hacer scroll -->
+      <button
+        type="button"
+        class="sticky-menu"
+        (click)="toggleExpand()"
+        aria-label="Alternar barra de navegación">
+        @if (isExpanded) {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        } @else {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        }
+      </button>
 
-    <nav class="navbar__nav" aria-label="Navegación principal">
-      <a
-        href="#metodologia"
-        class="navbar__link"
-        [class.navbar__link--active]="activeSection === 'metodologia'">
-        Metodología
-      </a>
-      <a
-        href="#soluciones"
-        class="navbar__link"
-        [class.navbar__link--active]="activeSection === 'soluciones'">
-        Soluciones
-      </a>
-      <a
-        href="#contacto"
-        class="navbar__link"
-        [class.navbar__link--active]="activeSection === 'contacto'">
-        Contacto
-      </a>
-    </nav>
+      <!-- Marca izquierda -->
+      <div class="left-icon-area">
+        <a href="#" class="logo" (click)="closeMenus()">
+          <span class="logo__mark">*</span>Antonio <span class="logo__dot"></span>
+        </a>
+      </div>
 
-    <div class="navbar__actions">
-      <a href="#contacto" class="btn btn--primary navbar__cta">
-        <span>Agendar Consulta</span>
-      </a>
+      <!-- Enlaces centrales -->
+      <nav class="center-btn-area" aria-label="Navegación principal">
+        <ul>
+          <li>
+            <a
+              href="#sobre-mi"
+              (click)="closeMenus()"
+              [class.active]="activeSection === 'sobre-mi'">
+              Sobre mí
+            </a>
+          </li>
+          <li>
+            <a
+              href="#metodologia"
+              (click)="closeMenus()"
+              [class.active]="activeSection === 'metodologia'">
+              Metodología
+            </a>
+          </li>
+          <li>
+            <a
+              href="#soluciones"
+              (click)="closeMenus()"
+              [class.active]="activeSection === 'soluciones'">
+              Proyectos
+            </a>
+          </li>
+          <li>
+            <a
+              href="#contacto"
+              (click)="closeMenus()"
+              [class.active]="activeSection === 'contacto'">
+              Contacto
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- CTA derecha -->
+      <div class="right-btn-area">
+        <a href="#contacto" (click)="closeMenus()" class="nav-cta">
+          <span>Agendar</span>
+          <span aria-hidden="true">📅</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-burger"
+          (click)="toggleMobileMenu()"
+          aria-label="Abrir menú móvil">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            @if (isMobileMenuOpen) {
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            } @else {
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            }
+          </svg>
+        </button>
+      </div>
     </div>
+
+    <!-- Menú desplegable móvil -->
+    @if (isMobileMenuOpen) {
+      <div class="mobile-dropdown">
+        <a href="#sobre-mi" (click)="closeMenus()">Sobre mí</a>
+        <a href="#metodologia" (click)="closeMenus()">Metodología</a>
+        <a href="#soluciones" (click)="closeMenus()">Proyectos</a>
+        <a href="#contacto" (click)="closeMenus()">Contacto</a>
+        <a href="#contacto" (click)="closeMenus()" class="mobile-dropdown__cta">Agendar Consulta 📅</a>
+      </div>
+    }
   </div>
 </header>
