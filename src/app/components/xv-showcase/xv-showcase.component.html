@@ -11,24 +11,9 @@
       </a>
 
       <div class="xv-title-group">
-        <span class="xv-badge">✨ Invitaciones Digitales</span>
+        <span class="xv-badge">Invitaciones Digitales</span>
         <h1>Estudio de Invitaciones Interactivas</h1>
       </div>
-    </div>
-
-    <div class="xv-switcher" role="tablist" aria-label="Seleccionar plantilla de invitación">
-      @for (tpl of templates; track tpl.id) {
-        <button
-          type="button"
-          role="tab"
-          [attr.aria-selected]="selectedId === tpl.id"
-          class="xv-tab"
-          [class.xv-tab--active]="selectedId === tpl.id"
-          (click)="selectTemplate(tpl.id)">
-          <span class="xv-tab__dot" [style.background-color]="tpl.accent"></span>
-          <span>{{ tpl.name }}</span>
-        </button>
-      }
     </div>
 
     <div class="xv-topbar__right">
@@ -130,7 +115,6 @@
                   (click)="selectedPackageId = pkg.id">
                   <div class="package-item__top">
                     <span class="package-item__name">{{ pkg.name }}</span>
-                    <span class="package-item__price">${{ pkg.price | number:'1.0-0' }} MXN</span>
                   </div>
                   <p class="package-item__desc">{{ pkg.desc }}</p>
                 </button>
@@ -146,7 +130,6 @@
                 <label class="extra-check" [class.extra-check--active]="extra.selected">
                   <input type="checkbox" [(ngModel)]="extra.selected">
                   <span class="extra-check__text">{{ extra.label }}</span>
-                  <span class="extra-check__price">+${{ extra.price }}</span>
                 </label>
               }
             </div>
@@ -181,19 +164,18 @@
             </div>
           </div>
 
-          <!-- Total + CTA WhatsApp -->
+          <!-- CTA WhatsApp -->
           <div class="quote-footer">
-            <div class="quote-total">
-              <span class="quote-total__label">Inversión estimada</span>
-              <span class="quote-total__value">${{ estimatedTotal | number:'1.0-0' }} MXN</span>
-            </div>
+            <p class="quote-footer__note">
+              Cotización personalizada sin compromiso según los detalles de tu evento.
+            </p>
 
             <a
               [href]="whatsappQuoteUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="quote-whatsapp-btn">
-              <span>Solicitar Cotización por WhatsApp ✨</span>
+              <span>Solicitar Cotización por WhatsApp</span>
             </a>
           </div>
         </div>
