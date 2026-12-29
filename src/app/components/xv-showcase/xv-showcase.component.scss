@@ -6,6 +6,18 @@
               radial-gradient(circle at 82% 80%, rgba(232, 93, 154, 0.14), transparent 45%),
               linear-gradient(180deg, #16161B 0%, #0E0E12 100%);
   color: #F5F5F7;
+  animation: pageReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .xv-topbar {
@@ -215,7 +227,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    padding: 0.5rem 0.6rem;
+    padding: 0.52rem 0.65rem;
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.04);
@@ -224,17 +236,28 @@
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.25s ease,
+                color 0.25s ease,
+                box-shadow 0.25s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+    }
 
     &--active {
       background: #FFFFFF;
       color: #1F1F1F;
       border-color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
     }
   }
 }
 
 .xv-frame {
+  position: relative;
   width: 100%;
   max-width: 460px;
   height: 760px;
@@ -243,6 +266,9 @@
   border: 8px solid #26262E;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
   background: #09090B;
+  transition: max-width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.32s ease;
 
   &--full {
     max-width: 100%;
@@ -250,6 +276,47 @@
     border-radius: 18px;
     border-width: 2px;
   }
+
+  &--switching {
+    .xv-iframe {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+    }
+  }
+
+  &__loader {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: rgba(14, 14, 18, 0.85);
+    color: #E4E4E7;
+    font-size: 0.88rem;
+    font-weight: 600;
+    animation: fadeInLoader 0.18s ease;
+  }
+}
+
+.xv-spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-top-color: #E85D9A;
+  animation: spinLoader 0.7s linear infinite;
+}
+
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInLoader {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .xv-iframe {
@@ -257,6 +324,10 @@
   height: 100%;
   border: none;
   display: block;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Tarjeta de Cotización */
@@ -269,6 +340,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  animation: cardSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
 
   &__header {
     h2 {
@@ -324,13 +396,32 @@
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.22s ease,
+              box-shadow 0.22s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.1);
+  }
 
   &--active {
     background: linear-gradient(135deg, #A177B4, #E85D9A);
     border-color: transparent;
     color: #FFFFFF;
     box-shadow: 0 4px 14px rgba(232, 93, 154, 0.32);
+    transform: translateY(-1px) scale(1.02);
+  }
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 

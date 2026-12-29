@@ -86,6 +86,7 @@ export class XvShowcaseComponent {
 
   selectedId: 'natalia' | 'valeria' = 'natalia';
   isFullWidth = false;
+  isSwitchingDemo = false;
 
   // Campos del cotizador
   selectedEventType = 'XV Años';
@@ -127,7 +128,19 @@ export class XvShowcaseComponent {
   }
 
   selectTemplate(id: 'natalia' | 'valeria'): void {
-    this.selectedId = id;
+    if (this.selectedId === id) {
+      return;
+    }
+    this.isSwitchingDemo = true;
+    setTimeout(() => {
+      this.selectedId = id;
+    }, 180);
+  }
+
+  onIframeLoad(): void {
+    setTimeout(() => {
+      this.isSwitchingDemo = false;
+    }, 120);
   }
 
   toggleWidth(): void {

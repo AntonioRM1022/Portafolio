@@ -65,11 +65,18 @@
         </div>
       </div>
 
-      <div class="xv-frame" [class.xv-frame--full]="isFullWidth">
+      <div class="xv-frame" [class.xv-frame--full]="isFullWidth" [class.xv-frame--switching]="isSwitchingDemo">
+        @if (isSwitchingDemo) {
+          <div class="xv-frame__loader" aria-hidden="true">
+            <div class="xv-spinner"></div>
+            <span>Cargando demo...</span>
+          </div>
+        }
         <iframe
           [src]="safeUrl"
           [title]="activeTemplate.name"
           class="xv-iframe"
+          (load)="onIframeLoad()"
           allow="autoplay; fullscreen">
         </iframe>
       </div>
