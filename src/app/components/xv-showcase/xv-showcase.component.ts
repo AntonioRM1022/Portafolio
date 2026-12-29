@@ -1,14 +1,15 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 export interface XvTemplate {
   id: 'natalia' | 'valeria';
   name: string;
   subtitle: string;
   url: string;
+  rawUrl: string;
   accent: string;
 }
 
@@ -31,8 +32,9 @@ export interface QuoteExtra {
   templateUrl: './xv-showcase.component.html',
   styleUrl: './xv-showcase.component.scss'
 })
-export class XvShowcaseComponent {
+export class XvShowcaseComponent implements OnInit {
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly htmlCache = new Map<string, SafeHtml>();
 
   readonly templates: XvTemplate[] = [
     {
@@ -40,6 +42,7 @@ export class XvShowcaseComponent {
       name: 'Natalia · Animado (Video)',
       subtitle: 'Video de fondo + estética oscura',
       url: '/demos/xv/natalia.html',
+      rawUrl: '/demos/xv/natalia.txt',
       accent: '#E85D9A'
     },
     {
@@ -47,6 +50,7 @@ export class XvShowcaseComponent {
       name: 'Valeria · Estático (Floral)',
       subtitle: 'Acuarela marfil + pase digital',
       url: '/demos/xv/valeria.html',
+      rawUrl: '/demos/xv/valeria.txt',
       accent: '#CFA0AC'
     }
   ];
@@ -86,11 +90,11 @@ export class XvShowcaseComponent {
 
   selectedId: 'natalia' | 'valeria' = 'natalia';
   isFullWidth = false;
-  isSwitchingDemo = false;
-  safeUrl: SafeResourceUrl;
+  isSwitchingDemo = true;
+  safeHtml: SafeHtml = '';
 
-  constructor() {
-    this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.templates[0].url);
+  ngOnInit(): void {
+    void this.loadTemplate(this.selectedId);
   }
 
   // Campos del cotizador
@@ -132,17 +136,42 @@ export class XvShowcaseComponent {
     if (this.selectedId === id) {
       return;
     }
+    this.selectedId = id;
+    void this.loadTemplate(id);
+  }
+
+  private async loadTemplate(id: 'natalia' | 'valeria'): Promise<void> {
     this.isSwitchingDemo = true;
-    setTimeout(() => {
-      this.selectedId = id;
-      this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.activeTemplate.url);
-    }, 180);
+    const tpl = this.templates.find(t => t.id === id) ?? this.templates[0];
+
+    const cached = this.htmlCache.get(id);
+    if (cached) {
+      this.safeHtml = cached;
+      return;
+    }
+
+    try {
+      const res = await fetch(tpl.rawUrl);
+      let html = await res.text();
+      if (!html.includes('<base ')) {
+        html = html.replace('<head>', '<head><base href="/demos/xv/">');
+      }
+      const trusted = this.sanitizer.bypassSecurityTrustHtml(html);
+      this.htmlCache.set(id, trusted);
+      if (this.selectedId === id) {
+        this.safeHtml = trusted;
+      }
+    } catch {
+      this.isSwitchingDemo = false;
+    }
   }
 
   onIframeLoad(): void {
-    setTimeout(() => {
-      this.isSwitchingDemo = false;
-    }, 120);
+    if (this.safeHtml) {
+      setTimeout(() => {
+        this.isSwitchingDemo = false;
+      }, 100);
+    }
   }
 
   toggleWidth(): void {

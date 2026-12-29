@@ -73,7 +73,7 @@
           </div>
         }
         <iframe
-          [src]="safeUrl"
+          [srcdoc]="safeHtml"
           [title]="activeTemplate.name"
           class="xv-iframe"
           (load)="onIframeLoad()"
