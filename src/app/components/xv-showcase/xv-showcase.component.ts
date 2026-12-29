@@ -87,6 +87,11 @@ export class XvShowcaseComponent {
   selectedId: 'natalia' | 'valeria' = 'natalia';
   isFullWidth = false;
   isSwitchingDemo = false;
+  safeUrl: SafeResourceUrl;
+
+  constructor() {
+    this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.templates[0].url);
+  }
 
   // Campos del cotizador
   selectedEventType = 'XV Años';
@@ -97,10 +102,6 @@ export class XvShowcaseComponent {
 
   get activeTemplate(): XvTemplate {
     return this.templates.find(t => t.id === this.selectedId) ?? this.templates[0];
-  }
-
-  get safeUrl(): SafeResourceUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(this.activeTemplate.url);
   }
 
   get activePackage(): QuotePackage {
@@ -134,6 +135,7 @@ export class XvShowcaseComponent {
     this.isSwitchingDemo = true;
     setTimeout(() => {
       this.selectedId = id;
+      this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.activeTemplate.url);
     }, 180);
   }
 
