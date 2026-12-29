@@ -1,0 +1,74 @@
+<div class="xv-page">
+  <!-- Barra superior adaptada al diseño del portafolio -->
+  <header class="xv-topbar">
+    <div class="xv-topbar__left">
+      <a routerLink="/" class="xv-back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Volver al Portafolio</span>
+      </a>
+
+      <div class="xv-title-group">
+        <span class="xv-badge">Demo Interactiva</span>
+        <h1>Invitaciones Digitales (Mis XV)</h1>
+      </div>
+    </div>
+
+    <div class="xv-switcher" role="tablist" aria-label="Seleccionar plantilla de invitación">
+      @for (tpl of templates; track tpl.id) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="selectedId === tpl.id"
+          class="xv-tab"
+          [class.xv-tab--active]="selectedId === tpl.id"
+          (click)="selectTemplate(tpl.id)">
+          <span class="xv-tab__dot" [style.background-color]="tpl.accent"></span>
+          <span>{{ tpl.name }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="xv-topbar__right">
+      <button
+        type="button"
+        class="xv-control-btn"
+        (click)="toggleWidth()"
+        [title]="isFullWidth ? 'Cambiar a vista móvil (412px)' : 'Expandir a ancho completo'">
+        @if (isFullWidth) {
+          <span>Vista Móvil</span>
+        } @else {
+          <span>Expandir</span>
+        }
+      </button>
+
+      <a
+        [href]="activeTemplate.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="xv-open-btn"
+        title="Abrir en pestaña nueva">
+        <span>Pestaña nueva</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Contenedor del visor -->
+  <main class="xv-stage">
+    <div class="xv-frame" [class.xv-frame--full]="isFullWidth">
+      <iframe
+        [src]="safeUrl"
+        [title]="activeTemplate.name"
+        class="xv-iframe"
+        allow="autoplay; fullscreen">
+      </iframe>
+    </div>
+  </main>
+</div>

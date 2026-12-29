@@ -1,5 +1,6 @@
 import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 export interface SolutionProject {
   id: string;
@@ -11,6 +12,7 @@ export interface SolutionProject {
   kpiHighlight: string;
   technologies: string[];
   demoUrl: string;
+  routeUrl?: string;
   codeUrl?: string;
   isPrivateRepo?: boolean;
   featured?: boolean;
@@ -19,7 +21,7 @@ export interface SolutionProject {
 @Component({
   selector: 'app-solutions',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './solutions.component.html',
   styleUrl: './solutions.component.scss'
 })
@@ -70,6 +72,20 @@ export class SolutionsComponent {
       technologies: ['Python 3.11', 'Playwright Stealth', 'Docker Compose', 'WAHA API', 'SQLAlchemy / SQLite', 'APScheduler'],
       demoUrl: '#contacto',
       codeUrl: 'https://github.com/AntonioRM1022/Channel_Bot_Price'
+    },
+    {
+      id: 'invitaciones-xv-interactivas',
+      featured: true,
+      solutionType: 'Móvil Nativo & Cross',
+      complexity: 'Intermedia',
+      category: 'UI/UX Mobile-First',
+      title: 'Invitaciones Digitales Interactivas (Mis XV · Natalia & Valeria)',
+      businessProblem:
+        'Experiencias web mobile-first de alto impacto visual con video de fondo progresivo, animaciones editoriales, confirmación de asistencia y pase digital interactivo diseñadas para eventos sociales.',
+      kpiHighlight: '2 plantillas interactivas listas para demo en vivo',
+      technologies: ['HTML5 / CSS3', 'Vanilla JS', 'Video Background', 'Mobile-First 412px', 'UI Editorial'],
+      demoUrl: '/demos/xv',
+      routeUrl: '/demos/xv'
     },
     {
       id: 'ruteia-swarm-routing',
