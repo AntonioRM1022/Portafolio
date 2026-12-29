@@ -1,26 +1,6 @@
-<header class="top-nav-sec" [class.fixed-nav]="isScrolled">
-  <div class="top-nav-wrapper" [class.clicked]="isExpanded">
+<header class="top-nav-sec" [class.scrolled]="isScrolled">
+  <div class="top-nav-wrapper">
     <div class="top-nav">
-      <!-- Botón circular flotante al hacer scroll -->
-      <button
-        type="button"
-        class="sticky-menu"
-        (click)="toggleExpand()"
-        aria-label="Alternar barra de navegación">
-        @if (isExpanded) {
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        } @else {
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="3" y1="7" x2="21" y2="7"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="17" x2="21" y2="17"></line>
-          </svg>
-        }
-      </button>
-
       <!-- Marca izquierda -->
       <div class="left-icon-area">
         <a href="#" class="logo" (click)="closeMenus()">
@@ -63,6 +43,15 @@
               Contacto
             </a>
           </li>
+          <li>
+            <a
+              routerLink="/demos/xv"
+              (click)="closeMenus()"
+              class="nav-shiny-pill">
+              <span aria-hidden="true">✨</span>
+              <span>Invitaciones Digitales</span>
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -99,6 +88,9 @@
         <a href="#metodologia" (click)="closeMenus()">Metodología</a>
         <a href="#soluciones" (click)="closeMenus()">Proyectos</a>
         <a href="#contacto" (click)="closeMenus()">Contacto</a>
+        <a routerLink="/demos/xv" (click)="closeMenus()" class="mobile-dropdown__shiny">
+          ✨ Invitaciones Digitales
+        </a>
         <a href="#contacto" (click)="closeMenus()" class="mobile-dropdown__cta">Agendar Consulta 📅</a>
       </div>
     }

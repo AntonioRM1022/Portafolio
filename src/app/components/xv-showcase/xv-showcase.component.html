@@ -1,5 +1,5 @@
 <div class="xv-page">
-  <!-- Barra superior adaptada al diseño del portafolio -->
+  <!-- Barra superior fija adaptada al portafolio -->
   <header class="xv-topbar">
     <div class="xv-topbar__left">
       <a routerLink="/" class="xv-back-btn">
@@ -11,8 +11,8 @@
       </a>
 
       <div class="xv-title-group">
-        <span class="xv-badge">Demo Interactiva</span>
-        <h1>Invitaciones Digitales (Mis XV)</h1>
+        <span class="xv-badge">✨ Invitaciones Digitales</span>
+        <h1>Estudio de Invitaciones Interactivas</h1>
       </div>
     </div>
 
@@ -36,12 +36,8 @@
         type="button"
         class="xv-control-btn"
         (click)="toggleWidth()"
-        [title]="isFullWidth ? 'Cambiar a vista móvil (412px)' : 'Expandir a ancho completo'">
-        @if (isFullWidth) {
-          <span>Vista Móvil</span>
-        } @else {
-          <span>Expandir</span>
-        }
+        [title]="isFullWidth ? 'Cambiar a vista móvil (412px)' : 'Expandir visor'">
+        <span>{{ isFullWidth ? 'Vista Móvil' : 'Expandir' }}</span>
       </button>
 
       <a
@@ -49,8 +45,8 @@
         target="_blank"
         rel="noopener noreferrer"
         class="xv-open-btn"
-        title="Abrir en pestaña nueva">
-        <span>Pestaña nueva</span>
+        title="Abrir demo en pestaña nueva">
+        <span>Abrir demo</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
           <polyline points="15 3 21 3 21 9"></polyline>
@@ -60,15 +56,128 @@
     </div>
   </header>
 
-  <!-- Contenedor del visor -->
-  <main class="xv-stage">
-    <div class="xv-frame" [class.xv-frame--full]="isFullWidth">
-      <iframe
-        [src]="safeUrl"
-        [title]="activeTemplate.name"
-        class="xv-iframe"
-        allow="autoplay; fullscreen">
-      </iframe>
-    </div>
+  <!-- Contenido principal: Visor móvil + Cotizador de Eventos -->
+  <main class="xv-workspace" [class.xv-workspace--full]="isFullWidth">
+    <!-- Columna Izquierda: Smartphone Interactivo -->
+    <section class="xv-preview-col" aria-label="Vista previa de invitación">
+      <div class="xv-frame" [class.xv-frame--full]="isFullWidth">
+        <iframe
+          [src]="safeUrl"
+          [title]="activeTemplate.name"
+          class="xv-iframe"
+          allow="autoplay; fullscreen">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Columna Derecha: Cotizador Interactivo -->
+    @if (!isFullWidth) {
+      <section class="xv-quote-col" aria-label="Cotizador de invitaciones digitales">
+        <div class="quote-card">
+          <div class="quote-card__header">
+            <span class="quote-eyebrow">✨ Cotizador en Vivo</span>
+            <h2>Diseña y Cotiza tu Invitación Digital</h2>
+            <p>
+              Elige el tipo de evento, estilo y funcionalidades. Al finalizar, envía tu resumen directo por WhatsApp.
+            </p>
+          </div>
+
+          <!-- Tipo de Evento -->
+          <div class="quote-section">
+            <label class="quote-label">1. Tipo de Evento</label>
+            <div class="event-chips">
+              @for (ev of eventTypes; track ev) {
+                <button
+                  type="button"
+                  class="event-chip"
+                  [class.event-chip--active]="selectedEventType === ev"
+                  (click)="selectedEventType = ev">
+                  {{ ev }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Paquete -->
+          <div class="quote-section">
+            <label class="quote-label">2. Elige tu Paquete</label>
+            <div class="package-list">
+              @for (pkg of packages; track pkg.id) {
+                <button
+                  type="button"
+                  class="package-item"
+                  [class.package-item--active]="selectedPackageId === pkg.id"
+                  (click)="selectedPackageId = pkg.id">
+                  <div class="package-item__top">
+                    <span class="package-item__name">{{ pkg.name }}</span>
+                    <span class="package-item__price">${{ pkg.price | number:'1.0-0' }} MXN</span>
+                  </div>
+                  <p class="package-item__desc">{{ pkg.desc }}</p>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Extras -->
+          <div class="quote-section">
+            <label class="quote-label">3. Extras Opcionales</label>
+            <div class="extras-grid">
+              @for (extra of extras; track extra.id) {
+                <label class="extra-check" [class.extra-check--active]="extra.selected">
+                  <input type="checkbox" [(ngModel)]="extra.selected">
+                  <span class="extra-check__text">{{ extra.label }}</span>
+                  <span class="extra-check__price">+${{ extra.price }}</span>
+                </label>
+              }
+            </div>
+          </div>
+
+          <!-- Detalles del evento -->
+          <div class="quote-section quote-inputs">
+            <div class="input-field">
+              <label for="host-name">Festejado(a) / Anfitrión</label>
+              <input
+                id="host-name"
+                type="text"
+                [(ngModel)]="hostName"
+                placeholder="Ej. Natalia / Boda Sofía & Carlos">
+            </div>
+
+            <div class="input-row">
+              <div class="input-field">
+                <label for="event-date">Fecha tentativa</label>
+                <input id="event-date" type="date" [(ngModel)]="eventDate">
+              </div>
+
+              <div class="input-field">
+                <label for="guest-count">Invitados aprox.</label>
+                <select id="guest-count" [(ngModel)]="guestCount">
+                  <option value="Menos de 80 invitados">Menos de 80</option>
+                  <option value="100 - 200 invitados">100 - 200</option>
+                  <option value="200 - 350 invitados">200 - 350</option>
+                  <option value="Más de 350 invitados">Más de 350</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Total + CTA WhatsApp -->
+          <div class="quote-footer">
+            <div class="quote-total">
+              <span class="quote-total__label">Inversión estimada</span>
+              <span class="quote-total__value">${{ estimatedTotal | number:'1.0-0' }} MXN</span>
+            </div>
+
+            <a
+              [href]="whatsappQuoteUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="quote-whatsapp-btn">
+              <span>Solicitar Cotización por WhatsApp ✨</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    }
   </main>
 </div>

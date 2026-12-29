@@ -1,17 +1,17 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent implements OnInit {
   activeSection = '';
   isScrolled = false;
-  isExpanded = false;
   isMobileMenuOpen = false;
 
   ngOnInit(): void {
@@ -23,29 +23,17 @@ export class NavbarComponent implements OnInit {
     this.updateScrollState();
   }
 
-  toggleExpand(): void {
-    if (this.isScrolled) {
-      this.isExpanded = !this.isExpanded;
-    } else {
-      this.isMobileMenuOpen = !this.isMobileMenuOpen;
-    }
-  }
-
   toggleMobileMenu(): void {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }
 
   closeMenus(): void {
-    this.isExpanded = false;
     this.isMobileMenuOpen = false;
   }
 
   private updateScrollState(): void {
     const scrollY = window.scrollY;
-    this.isScrolled = scrollY > 140;
-    if (!this.isScrolled) {
-      this.isExpanded = false;
-    }
+    this.isScrolled = scrollY > 24;
 
     const sections = ['sobre-mi', 'metodologia', 'soluciones', 'contacto'];
     const scrollPosition = scrollY + 150;
