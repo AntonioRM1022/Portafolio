@@ -4,6 +4,6 @@ import { XvShowcaseComponent } from './components/xv-showcase/xv-showcase.compon
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
-  { path: 'demos/xv', component: XvShowcaseComponent },
+  { path: 'invitaciones', component: XvShowcaseComponent },
   { path: '**', redirectTo: '' }
 ];

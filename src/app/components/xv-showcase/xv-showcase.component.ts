@@ -39,14 +39,14 @@ export class XvShowcaseComponent {
   readonly templates: XvTemplate[] = [
     {
       id: 'natalia',
-      name: 'Natalia · Editorial Nocturno',
+      name: 'Natalia · Animado (Video)',
       subtitle: 'Video de fondo + estética oscura',
-      url: '/demos/xv/index.html',
+      url: '/demos/xv/natalia.html',
       accent: '#E85D9A'
     },
     {
       id: 'valeria',
-      name: 'Valeria · Botánico Floral',
+      name: 'Valeria · Estático (Floral)',
       subtitle: 'Acuarela marfil + pase digital',
       url: '/demos/xv/valeria.html',
       accent: '#CFA0AC'

@@ -84,8 +84,8 @@ export class SolutionsComponent {
         'Experiencias web mobile-first de alto impacto visual con video de fondo progresivo, animaciones editoriales, confirmación de asistencia y pase digital interactivo diseñadas para eventos sociales.',
       kpiHighlight: '2 plantillas interactivas listas para demo en vivo',
       technologies: ['HTML5 / CSS3', 'Vanilla JS', 'Video Background', 'Mobile-First 412px', 'UI Editorial'],
-      demoUrl: '/demos/xv',
-      routeUrl: '/demos/xv'
+      demoUrl: '/invitaciones',
+      routeUrl: '/invitaciones'
     },
     {
       id: 'ruteia-swarm-routing',

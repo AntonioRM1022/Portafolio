@@ -58,8 +58,28 @@
 
   <!-- Contenido principal: Visor móvil + Cotizador de Eventos -->
   <main class="xv-workspace" [class.xv-workspace--full]="isFullWidth">
-    <!-- Columna Izquierda: Smartphone Interactivo -->
+    <!-- Columna Izquierda: Demos Demostrativas + Smartphone Interactivo -->
     <section class="xv-preview-col" aria-label="Vista previa de invitación">
+      <div class="demos-box">
+        <div class="demos-box__header">
+          <span class="demos-box__title">Demos Demostrativas</span>
+          <span class="demos-box__hint">{{ activeTemplate.subtitle }}</span>
+        </div>
+
+        <div class="demos-box__tabs">
+          @for (tpl of templates; track tpl.id) {
+            <button
+              type="button"
+              class="demos-box__btn"
+              [class.demos-box__btn--active]="selectedId === tpl.id"
+              (click)="selectTemplate(tpl.id)">
+              <span class="xv-tab__dot" [style.background-color]="tpl.accent"></span>
+              <span>{{ tpl.name }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
       <div class="xv-frame" [class.xv-frame--full]="isFullWidth">
         <iframe
           [src]="safeUrl"
